@@ -1,0 +1,38 @@
+# Publish the TypeScript package to npm via trusted publishing (OIDC, no token).
+# Trusted publisher (to configure on npmjs.com AFTER the first manual publish):
+#   package agenttools, GitHub Actions, owner adhais23,
+#   repository agent-tools-sdk, workflow publish-npm.yml, no environment,
+#   allowed actions: allow `npm publish` (direct).
+# Trigger: push a tag like npm-v0.1.0, or manual Run workflow from the Actions tab.
+# Note: npm trusted publishing cannot create a brand-new package — the first
+# version must be published manually (with 2FA) before this workflow can run.
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - "npm-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: Install dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Publish to npm
+        run: npm publish
