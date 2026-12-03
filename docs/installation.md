@@ -57,7 +57,7 @@ the portable declarations; native wrappers live in the Python package.
 **Requirements:** Python 3.9 or newer. No required dependencies.
 
 ```bash
-pip install agenttools
+pip install agenttools-sdk
 ```
 
 From source (this repo):
@@ -72,14 +72,14 @@ PYTHONPATH=src python -m unittest discover -s python/tests -v
 ### Provider SDKs (all optional)
 
 ```bash
-pip install agenttools[openai-agents]
-pip install agenttools[anthropic]
-pip install agenttools[langchain]      # LangChain / LangGraph
-pip install agenttools[llamaindex]
-pip install agenttools[gemini]
-pip install agenttools[crewai]
-pip install agenttools[autogen]
-pip install agenttools[all-providers]  # everything at once
+pip install agenttools-sdk[openai-agents]
+pip install agenttools-sdk[anthropic]
+pip install agenttools-sdk[langchain]      # LangChain / LangGraph
+pip install agenttools-sdk[llamaindex]
+pip install agenttools-sdk[gemini]
+pip install agenttools-sdk[crewai]
+pip install agenttools-sdk[autogen]
+pip install agenttools-sdk[all-providers]  # everything at once
 ```
 
 The Vercel AI SDK is TypeScript-only — in Python use the portable

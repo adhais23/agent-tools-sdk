@@ -14,7 +14,7 @@ Every adapter has the same three operations:
 
 ```bash
 npm install @openai/agents zod
-pip install agenttools[openai-agents]
+pip install agenttools-sdk[openai-agents]
 ```
 
 Declarations are OpenAI function definitions (`type: "function"`). Native
@@ -24,7 +24,7 @@ tools are the Agents SDK's `tool()` / `FunctionTool` objects.
 
 ```bash
 npm install @anthropic-ai/sdk   # only for the Anthropic client itself
-pip install agenttools[anthropic]
+pip install agenttools-sdk[anthropic]
 ```
 
 No tool class exists — tools **are** the `input_schema` declarations.
@@ -40,7 +40,7 @@ const { execute } = toProviderTools(tools, "anthropic");
 
 ```bash
 npm install @langchain/core zod
-pip install agenttools[langchain]
+pip install agenttools-sdk[langchain]
 ```
 
 Native tools are `DynamicStructuredTool` (TS) / `StructuredTool`
@@ -50,7 +50,7 @@ Native tools are `DynamicStructuredTool` (TS) / `StructuredTool`
 
 ```bash
 npm install @langchain/core @langchain/langgraph zod
-pip install agenttools[langgraph]
+pip install agenttools-sdk[langgraph]
 ```
 
 LangGraph consumes LangChain tools directly — this adapter is the
@@ -61,7 +61,7 @@ nodes exactly as you would LangChain tools.
 
 ```bash
 npm install llamaindex
-pip install agenttools[llamaindex]
+pip install agenttools-sdk[llamaindex]
 ```
 
 Native tools are `FunctionTool` instances. Declarations carry the
@@ -81,7 +81,7 @@ objects ready for `generateText({ tools })` / `streamText({ tools })`.
 
 ```bash
 npm install @google/generative-ai
-pip install agenttools[gemini]
+pip install agenttools-sdk[gemini]
 ```
 
 Declarations are `FunctionDeclaration` objects with OpenAPI-style
@@ -92,7 +92,7 @@ native form is the schema form.
 ### CrewAI
 
 ```bash
-pip install agenttools[crewai]
+pip install agenttools-sdk[crewai]
 ```
 
 Python only — CrewAI has no official TypeScript SDK. Native tools are
@@ -102,7 +102,7 @@ use the portable declarations.
 ### AutoGen
 
 ```bash
-pip install agenttools[autogen]
+pip install agenttools-sdk[autogen]
 ```
 
 Python only — AutoGen has no official TypeScript SDK. The adapter gives

@@ -26,7 +26,7 @@ npm install agenttools
 cd ts && npm install && npm run build
 
 # Python (3.9+)
-pip install agenttools
+pip install agenttools-sdk
 # or from this repo:
 pip install -e python/
 ```
