@@ -5,7 +5,7 @@
 **Requirements:** Node 18 or newer.
 
 ```bash
-npm install agenttools
+npm install @adhais23/agenttools
 ```
 
 From source (this repo):

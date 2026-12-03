@@ -21,7 +21,7 @@ always work without them.
 
 ```bash
 # TypeScript (Node 18+)
-npm install agenttools
+npm install @adhais23/agenttools
 # or from this repo:
 cd ts && npm install && npm run build
 

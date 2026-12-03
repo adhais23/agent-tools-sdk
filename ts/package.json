@@ -40,7 +40,7 @@
   "license": "MIT",
   "main": "./dist/cjs/src/index.js",
   "module": "./dist/esm/src/index.js",
-  "name": "agenttools",
+  "name": "@adhais23/agenttools",
   "peerDependenciesMeta": {
     "@anthropic-ai/sdk": {
       "optional": true
@@ -80,5 +80,8 @@
   },
   "type": "commonjs",
   "types": "./dist/cjs/src/index.d.ts",
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  }
 }
