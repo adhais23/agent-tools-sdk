@@ -1,0 +1,1 @@
+{"compilerOptions":{"declaration":false,"declarationMap":false,"module":"ESNext","moduleResolution":"Bundler","outDir":"dist/esm","sourceMap":false},"extends":"./tsconfig.json"}
