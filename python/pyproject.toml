@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agenttools"
+version = "0.1.0"
+description = "Give your AI agents real tools without wiring every integration by hand."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "AgentTools contributors" }]
+keywords = ["ai-agents", "tools", "function-calling", "toolkits", "openai", "anthropic", "langchain"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# Provider SDKs are all optional. Install only the ones you use.
+openai-agents = ["openai-agents"]
+anthropic = ["anthropic"]
+langchain = ["langchain-core", "pydantic"]
+langgraph = ["langgraph", "langchain-core", "pydantic"]
+llamaindex = ["llama-index", "pydantic"]
+gemini = ["google-generativeai"]
+crewai = ["crewai", "pydantic"]
+autogen = ["pyautogen"]
+all-providers = [
+    "openai-agents",
+    "anthropic",
+    "langchain-core",
+    "pydantic",
+    "langgraph",
+    "llama-index",
+    "google-generativeai",
+    "crewai",
+    "pyautogen",
+]
+dev = []
+
+[project.urls]
+Homepage = "https://github.com/example/agenttools"
+Documentation = "https://github.com/example/agenttools#readme"
+
+[tool.setuptools.packages.find]
+where = ["src"]
