@@ -117,8 +117,8 @@ cd python && PYTHONPATH=src python examples/hackernews_agent.py
 ## Tests
 
 ```bash
-cd ts && npm test        # 55 tests, node:test, no network (mocked fetch)
-cd python && PYTHONPATH=src python -m unittest discover -s tests -v   # 49 tests
+cd ts && npm test        # 57 tests (56 pass, 1 skipped — covered by the native smoke test), node:test, no network (mocked fetch)
+cd python && PYTHONPATH=src python -m unittest discover -s tests -v   # 50 tests
 ```
 
 ## Project layout
