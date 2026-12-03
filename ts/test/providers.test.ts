@@ -19,6 +19,16 @@ function hnTools() {
   return client.toolkit("hackernews").tools;
 }
 
+/** True when a package specifier resolves in this environment. */
+async function isPackageInstalled(specifier: string): Promise<boolean> {
+  try {
+    await import(specifier);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 describe("Provider registry", () => {
   it("knows all nine providers", () => {
     assert.deepEqual([...PROVIDER_NAMES].sort(), [
@@ -115,7 +125,15 @@ describe("Native wrappers degrade cleanly when the SDK is missing", () => {
   ];
 
   for (const [provider, pattern] of cases) {
-    it(`${provider}: ProviderNotInstalledError names the package`, async () => {
+    it(`${provider}: ProviderNotInstalledError names the package`, async (t) => {
+      if (provider === "openai-agents" && (await isPackageInstalled("@openai/agents"))) {
+        // openai-agents is installed as a dev dependency for the native
+        // smoke test (native-openai-agents.smoke.ts), which covers the
+        // installed path. The degrade path can only be exercised when the
+        // package is absent.
+        t.skip("openai-agents is installed in this environment; see the native smoke test");
+        return;
+      }
       await assert.rejects(
         toProviderNativeTools(hnTools(), provider),
         (err: unknown) =>

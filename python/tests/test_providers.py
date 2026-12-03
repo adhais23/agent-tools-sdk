@@ -1,4 +1,6 @@
+import sys
 import unittest
+from unittest import mock
 
 from agenttools import Client
 from agenttools.errors import AgentToolsError, ProviderNotInstalledError
@@ -90,19 +92,26 @@ class TestExecuteDispatcher(unittest.TestCase):
 
 class TestNativeWrappersDegrade(unittest.TestCase):
     def test_missing_sdk_raises_error_naming_package(self):
+        # (provider, package named in the error, top-level module to hide)
         cases = [
-            ("openai-agents", "openai-agents"),
-            ("langchain", "langchain-core"),
-            ("langgraph", "langchain-core"),
-            ("llamaindex", "llama-index"),
-            ("vercel", "ai"),
-            ("crewai", "crewai"),
-            ("autogen", "pyautogen"),
+            ("openai-agents", "openai-agents", "agents"),
+            ("langchain", "langchain-core", "langchain_core"),
+            ("langgraph", "langchain-core", "langchain_core"),
+            ("llamaindex", "llama-index", "llama_index"),
+            ("vercel", "ai", None),
+            ("crewai", "crewai", "crewai"),
+            ("autogen", "pyautogen", "autogen"),
         ]
-        for provider, package in cases:
+        for provider, package, module in cases:
             with self.subTest(provider=provider):
-                with self.assertRaises(ProviderNotInstalledError) as ctx:
-                    to_provider_native_tools(hn_tools(), provider)
+                # Simulate a missing SDK even when it is installed in the
+                # dev environment (the native smoke test installs
+                # openai-agents): hiding the module makes its import raise
+                # ImportError, which the adapter converts.
+                hide = {module: None} if module else {}
+                with mock.patch.dict(sys.modules, hide):
+                    with self.assertRaises(ProviderNotInstalledError) as ctx:
+                        to_provider_native_tools(hn_tools(), provider)
                 self.assertEqual(ctx.exception.code, "PROVIDER_NOT_INSTALLED")
                 self.assertIn(package, str(ctx.exception))
                 self.assertRegex(str(ctx.exception), r"Install it with|pip install|npm install")

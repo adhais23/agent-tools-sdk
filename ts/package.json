@@ -2,8 +2,10 @@
   "author": "AgentTools contributors",
   "description": "Give your AI agents real tools without wiring every integration by hand. Sessions, toolkits, tool search, execution, and provider adapters for the frameworks you already use.",
   "devDependencies": {
+    "@openai/agents": "^0.23.1",
     "@types/node": "^26.6.11",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "zod": "^4.6.7"
   },
   "engines": {
     "node": ">=18"
@@ -25,7 +27,7 @@
     "README.md",
     "LICENSE"
   ],
-  "homepage": "https://github.com/example/agenttools",
+  "homepage": "https://github.com/adhais23/agent-tools-sdk",
   "keywords": [
     "ai-agents",
     "tools",
@@ -67,13 +69,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/example/agenttools.git"
+    "url": "https://github.com/adhais23/agent-tools-sdk.git"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && tsc -p tsconfig.esm.json && printf '{\"type\":\"module\"}' > dist/esm/package.json",
     "clean": "rm -rf dist",
     "example": "npm run build && node dist/cjs/examples/hackernews-agent.js",
-    "test": "npm run build && node --test dist/cjs/test/*.test.js"
+    "test": "npm run build && node --test dist/cjs/test/*.test.js dist/cjs/test/*.smoke.js",
+    "test:smoke": "npm run build && node --test dist/cjs/test/*.smoke.js"
   },
   "type": "commonjs",
   "types": "./dist/cjs/src/index.d.ts",

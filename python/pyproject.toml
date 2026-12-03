@@ -44,8 +44,8 @@ all-providers = [
 dev = []
 
 [project.urls]
-Homepage = "https://github.com/example/agenttools"
-Documentation = "https://github.com/example/agenttools#readme"
+Homepage = "https://github.com/adhais23/agent-tools-sdk"
+Documentation = "https://github.com/adhais23/agent-tools-sdk#readme"
 
 [tool.setuptools.packages.find]
 where = ["src"]
